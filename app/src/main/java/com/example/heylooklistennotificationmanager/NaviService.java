@@ -6,7 +6,7 @@ import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 
 
-class naviservice extends NotificationListenerService {
+class NaviService extends NotificationListenerService {
     private SoundPool sounds;
     private int[] ids;
     private int counter =0;
