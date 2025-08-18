@@ -6,10 +6,12 @@ import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 
 
-class NaviService extends NotificationListenerService {
+public class NaviService extends NotificationListenerService {
     private SoundPool sounds;
     private int[] ids;
-    private int counter =0;
+    private int counter = 0;
+
+    private String prevKey ="";
 
     public void onCreate() {
         super.onCreate();
@@ -34,10 +36,41 @@ class NaviService extends NotificationListenerService {
     }
 
     @Override
-    public void onNotificationPosted(StatusBarNotification sbn){
+    public void onNotificationPosted(StatusBarNotification sbn) {
+
+        String currentKey = sbn.getKey();
+        if (currentKey != prevKey)
+        {
+            prevKey = currentKey;
+            soundHandler();
+        }
+        else{}
+
+
+    }
+
+    private void soundHandler(){
+        new android.os.Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                int soundId = ids[counter];
+                sounds.play(soundId, 1f, 1f, 1, 0, 1f);
+                counter = (counter + 1) % ids.length;
+            }
+        }, 300);
+
         int soundId = ids[counter];
         sounds.play(soundId, 1f, 1f, 1, 0, 1f);
         counter = (counter + 1) % ids.length;
     }
+
+    public String getPrevKey() {
+        return prevKey;
+    }
+
+    public void setPrevKey(String prevKey) {
+        this.prevKey = prevKey;
+    }
 }
+
 

@@ -1,6 +1,11 @@
 package com.example.heylooklistennotificationmanager;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 
 import com.google.android.material.snackbar.Snackbar;
@@ -10,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.provider.Settings;
 import android.view.View;
 
+import androidx.core.app.NotificationCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -24,6 +30,8 @@ public class MainActivity extends AppCompatActivity {
 
     private AppBarConfiguration appBarConfiguration;
     private ActivityMainBinding binding;
+
+    private static final String CHANNEL_ID = "navi_test_channel";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +50,34 @@ public class MainActivity extends AppCompatActivity {
                         startActivity(i);
                     }
                 }
+        );
+
+        binding.btnTest.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        // Create channel for Android 8+
+                        NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            NotificationChannel channel = new NotificationChannel(
+                                    CHANNEL_ID,
+                                    "Navi Test Channel",
+                                    NotificationManager.IMPORTANCE_DEFAULT
+                            );
+                            manager.createNotificationChannel(channel);
+                        }
+
+                        Notification notification = new NotificationCompat.Builder(MainActivity.this, CHANNEL_ID)
+                                .setContentTitle("Test Notification")
+                                .setContentText("This should trigger your Navi sounds!")
+                                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                                .build();
+
+                        manager.notify(1, notification);
+                    }
+                    
+                }
+
         );
 
     }
