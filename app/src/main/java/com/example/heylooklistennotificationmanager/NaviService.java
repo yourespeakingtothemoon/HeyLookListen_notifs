@@ -66,13 +66,7 @@ public class NaviService extends NotificationListenerService {
       //  counter = (counter + 1) % ids.length;
     }
 
-    public String getPrevKey() {
-        return prevKey;
-    }
 
-    public void setPrevKey(String prevKey) {
-        this.prevKey = prevKey;
-    }
 }
 
 
