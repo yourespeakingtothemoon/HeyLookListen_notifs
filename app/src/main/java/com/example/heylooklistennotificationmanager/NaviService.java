@@ -5,6 +5,8 @@ import android.media.AudioAttributes;
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 
@@ -13,8 +15,8 @@ public class NaviService extends NotificationListenerService {
     private int[] ids;
     private int counter = 0;
 
-    private String prevKey;
-
+    //private String prevKey;
+    private Map<String, String> lastContentByApp = new HashMap<>();
 
     public void onCreate() {
         super.onCreate();
@@ -40,19 +42,13 @@ public class NaviService extends NotificationListenerService {
 
     @Override
     public void onNotificationPosted(StatusBarNotification sbn) {
-
-
-
-        String currentKey = sbn.getKey();
-        if (Objects.equals(currentKey, prevKey))
-        {
-            return;
-
-        }
-        prevKey = sbn.getKey();
+        if (sbn.isOngoing()) return;
+        String app = sbn.getPackageName();
+        String text = Objects.toString(sbn.getNotification().extras.getCharSequence("android.text"), "");
+        String lastText = lastContentByApp.get(app);
+        if (Objects.equals(text, lastText)) return;
+        lastContentByApp.put(app, text);
         soundHandler();
-
-
     }
 
     private void soundHandler(){
