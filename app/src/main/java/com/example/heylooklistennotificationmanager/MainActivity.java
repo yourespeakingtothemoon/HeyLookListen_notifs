@@ -71,9 +71,13 @@ public class MainActivity extends AppCompatActivity {
                                 .setContentTitle("Test Notification")
                                 .setContentText("This should trigger your Navi sounds!")
                                 .setSmallIcon(android.R.drawable.ic_dialog_info)
+                                .setAutoCancel(true)
                                 .build();
 
-                        manager.notify(1, notification);
+                        // generate unique ID
+                        int notificationId = (int) System.currentTimeMillis();
+
+                        manager.notify(notificationId, notification);
                     }
                     
                 }
